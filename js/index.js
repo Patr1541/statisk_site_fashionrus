@@ -12,7 +12,7 @@ function getData() {
 function showData(data) {
   console.log(data);
   data.forEach((hverdata) => {
-    container.innerHTML += `<div class="img_box"><a href="produclist.html">${hverdata.category}</a></div> `;
+    container.innerHTML += `<div class="img_box"><a href="productlist.html?category=${hverdata.category}">${hverdata.category}</a></div> `;
   });
 }
 

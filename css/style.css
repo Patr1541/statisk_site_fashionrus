@@ -130,18 +130,6 @@
   border-radius: 8px;
 }
 
-.product_desc {
-  background-color: var(--green-salvie);
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-}
-.product_desc img {
-  width: 250px;
-  height: auto;
-  padding: 20px 0 20px 10px;
-  position: relative;
-}
-
 .label,
 .saleLabel {
   background: var(--green-lime);
@@ -171,7 +159,6 @@
 .buyButton a:hover {
   filter: opacity(70%);
 }
-
 /* --------------------------------------------------
    MEDIA QUERY
 -------------------------------------------------- */
