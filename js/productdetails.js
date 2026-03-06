@@ -1,7 +1,13 @@
-const fisk = new URLSearchParams(window.location.search).get("fisk");
-const endpoint = `https://kea-alt-del.dk/t7/api/products/${fisk}`;
+const details = new URLSearchParams(window.location.search).get("details");
+console.log(details);
 
-const container = document.querySelector("#productContainer");
+const endpoint = `https://kea-alt-del.dk/t7/api/products/${details}`;
+
+console.log(endpoint);
+
+/*Her henter vi vores online informationer fra*/
+
+const container = document.querySelector("#productDetails");
 
 function getData() {
   fetch(endpoint)
@@ -9,13 +15,40 @@ function getData() {
     .then(showData);
 }
 
-function showData(json) {
-  console.log(json);
-  data.forEach((hverdata) => {
+function showData(product) {
+  console.log(product);
 
   container.innerHTML = `
     <figure>
-        <img 
+<img 
+            src="https://kea-alt-del.dk/t7/images/webp/640/${product.id}.webp"
+            alt="${product.productdisplayname}"
+            class="productImage"
+        />
+        <figcaption class="saleLabel">
+            ${product.discount ? `-${product.discount}%` : ""}
+        </figcaption>
+    </figure>
+
+    <section class="productDetails">
+        <h1 class="productName">${product.productdisplayname}</h1>
+        <p class="productType"><span class="bold">Type:</span> ${product.articletype}</p>
+        <p class="productCategory"><span class="bold">Category:</span> ${product.category}</p>
+        <p class="productPrice"><span class="bold">Price:</span> ${product.price},-</p>
+        <p class="stock"><span class="bold">Stock:</span> ${product.stock}</p>
+    </section>
+
+    <button class="buyButton">Køb nu</button>
+
+        
+    `;
+}
+
+getData();
+
+/*
+indefra FIGURE
+<img 
             src="https://kea-alt-del.dk/t7/images/webp/640/1535.webp" 
             alt="Produktbillede" 
             class="productImage" 
@@ -31,42 +64,4 @@ function showData(json) {
         <p class="stock"><span class="bold">Stock:</span> 5</p>
     </section>
 
-    <button class="buyButton">Køb nu</button>
-    `;
-}
-
-getData();
-
-}
-
-/**/
-
-
-/*Her henter vi vores online informationer fra*/
-
-function getData() {
-  fetch(endpoint)
-    .then((respons) => respons.json())
-    .then(showData);
-}
-
-function showData(data) {
-  console.log(data);
-  data.forEach((hverdata) => {
-    container.innerHTML += `
-    <article class="img_box">
-            <a href="product.html">
-              <h2>${hverdata.productdisplayname}</h2>
-                <h2 class="brand">${hverdata.brandname}</h2>
-
-                <img src="https://kea-alt-del.dk/t7/images/webp/640/${hverdata.id}.webp" alt="" />
-               
-    </article>`;
-
-    /*  `<h1 class="center_h1">
-    <h1>${hverdata.subcategory}</h1>      
-          </h1>`; */
-  });
-}
-
-getData();
+    <button class="buyButton">Køb nu</button>*/
